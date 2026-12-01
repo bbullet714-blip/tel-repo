@@ -1,0 +1,22 @@
+id: dad
+display_name: Daily Active Devices
+status: draft                # definition NOT confirmed with the data owner yet
+definition: >
+  [DRAFT] Distinct Windows devices active on a given day. Exact population filters and
+  source stream to be confirmed.
+synonyms: [daily active devices, daily devices, DAD count]
+window:
+  kind: single_day
+  days: 1
+  explain: The value for a date counts devices active on that calendar day only.
+data_lag_days: 2
+reprocess_window_days: 10
+allowed_breakdowns: [os_version, form_factor_family]
+default_group_by: os_version
+caveats:
+  - Draft definition; numbers are for exploration only.
+query:
+  engine: mock
+  script: null               # no query yet
+  measure_column: Dad
+  size_column: Devices

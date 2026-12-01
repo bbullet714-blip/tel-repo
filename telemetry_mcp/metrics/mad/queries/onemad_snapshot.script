@@ -1,0 +1,11 @@
+// PLAN B (owner data: OneMAD / ADM). onemad-snapshot: published MAD by Windows version on one date.
+// Copied from the existing agent repo (queries/onemad_snapshot.script). @@placeholders@@ are filled by the engine.
+MODULE "@@privacy_module@@";
+USING Privacy;
+S = SSTREAM "@@onemad_stream@@";
+Snap = SELECT OSName, (long)SUM(Rolling28) AS Devices, SUM(AdjustedRolling28) AS Mad
+    FROM S
+    WHERE (OSName.StartsWith("Windows 10 ") OR OSName.StartsWith("Windows 10+")) AND FormFactorFamily IN ("PC", "Tablet")
+    GROUP BY OSName;
+[Privacy.Asset.NonPersonal]
+OUTPUT Snap TO "@@OutputPath@@" USING DefaultTextOutputter(outputHeader:true);

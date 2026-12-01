@@ -1,0 +1,27 @@
+# One folder per metric. Adding a metric = adding metrics/<id>/ (no code change).
+id: mad
+display_name: Monthly Active Devices
+status: confirmed            # confirmed | draft
+definition: >
+  Windows 10+ PC/Tablet devices, adjusted, from OneMAD ActiveDevice_Daily. One value per
+  day keyed by EndDate; a "monthly" figure is the value on the month-end date. FY27
+  (from 2026-07-01) removed RSD-only and undefined-population devices.
+synonyms: [monthly active devices, monthly devices, MAD count, monthly users]
+window:
+  kind: rolling              # rolling | single_day
+  days: 28
+  explain: >
+    The value for a date counts devices active at any point in the 28 days ending on that
+    date. It is not a calendar month; changes ramp in and fade out over ~4 weeks.
+data_lag_days: 2
+reprocess_window_days: 10
+allowed_breakdowns: [os_version, os_release, form_factor_family, segment]
+default_group_by: os_version
+caveats:
+  - Year-over-year comparisons across 2026-07-01 must use the restated FY27 streams.
+query:
+  engine: mock               # mock today; scope-adla once the adapter is wired
+  script: queries/onemad_snapshot.script
+  measure_column: Mad
+  size_column: Devices
+expose_as_tool: false        # optional get_mad alias; off for v1 (list_metrics + synonyms covers it)

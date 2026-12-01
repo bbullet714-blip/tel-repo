@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "telemetry-local": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${workspaceFolder}", "telemetry-mcp"]
+    },
+    "telemetry-remote": {
+      "type": "http",
+      "url": "https://<your-app>.<region>.azurecontainerapps.io/mcp"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[project]
+name = "telemetry-mcp"
+version = "0.1.0"
+description = "Generic MCP server for Windows telemetry metrics (MAD, DAD, ...)"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=2.3.0,<3",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+telemetry-mcp = "telemetry_mcp.server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "anyio>=4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
